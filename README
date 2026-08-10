@@ -1,0 +1,241 @@
+# 🎓 RAG-Based AI Teaching Assistant
+
+An AI-powered teaching assistant that uses **Retrieval-Augmented Generation (RAG)** to answer questions from educational video lectures.
+
+The system processes lecture videos, converts speech into text using **Whisper**, creates timestamped chunks, and uses the lecture content as a knowledge source for intelligent question answering.
+
+---
+
+## 📌 Project Overview
+
+Students often need to search through long lecture videos to find specific information.
+
+This project provides a natural-language interface for interacting with educational lecture content. Instead of manually searching through hours of videos, students can ask questions and receive answers based on the relevant lecture context.
+
+### Example
+
+**Student Question:**
+
+The system retrieves relevant information from the lecture content and uses it as context for generating the answer.
+
+---
+
+## 🏗️ System Architecture
+
+```text
+Lecture Videos
+      ↓
+Audio Extraction
+      ↓
+Whisper Speech-to-Text
+      ↓
+Transcript + Timestamps
+      ↓
+Text Chunking + Metadata
+      ↓
+Embeddings
+      ↓
+Semantic Search
+      ↓
+Relevant Chunks
+      ↓
+RAG Prompt
+      ↓
+Large Language Model
+      ↓
+Answer
+```
+
+---
+
+## ✨ Key Features
+
+- 🎥 Educational video processing
+- 🔊 Audio extraction from lecture videos
+- 🗣️ Speech-to-text using OpenAI Whisper
+- ⏱️ Timestamp-based transcript generation
+- 🧩 Metadata-based text chunking
+- 🧠 Semantic embeddings
+- 🔎 Similarity-based retrieval
+- 📚 Retrieval-Augmented Generation (RAG)
+- 🤖 LLM-based question answering
+- 📍 Lecture context and timestamp information
+- 🌐 Interactive interface
+- 🚀 Deployment-ready architecture
+
+---
+
+## 🛠️ Tech Stack
+
+- **Python**
+- **OpenAI Whisper**
+- **FFmpeg**
+- **Pandas**
+- **NumPy**
+- **Embeddings**
+- **Vector Search**
+- **RAG**
+- **Large Language Model**
+- **JSON**
+- **Git & GitHub**
+- **Streamlit**
+
+---
+
+## 📂 Project Structure
+
+```text
+RAG-Based-AI-Teaching-Assistant/
+│
+├── process_video.py       # Extract audio from lecture videos
+├── stt.py                 # Speech-to-text using Whisper
+├── requirements.txt       # Python dependencies
+├── README.md              # Project documentation
+├── .gitignore             # Ignored files
+│
+├── audio/                 # Local audio files
+├── video/                 # Local lecture videos
+└── whisper/               # Local model files
+```
+
+---
+## 🎬 Video Processing
+
+Place lecture videos inside:
+
+```text
+video/
+```
+
+Run:
+
+```bash
+python process_video.py
+```
+
+The script extracts audio from the lecture videos and stores the generated audio locally in:
+
+```text
+audio/
+```
+
+---
+
+## 🗣️ Speech-to-Text
+
+The project uses **Whisper** to convert lecture audio into text.
+
+Run:
+
+```bash
+python stt.py
+```
+
+The transcription process generates lecture text along with timestamp information that can be used for downstream retrieval.
+
+---
+
+## 🧩 Chunking and Metadata
+
+Lecture transcripts are divided into meaningful chunks.
+
+Each chunk can contain metadata such as:
+
+```text
+Video Number
+Video Title
+Start Time
+End Time
+Text
+```
+
+This metadata helps preserve the relationship between retrieved information and its original lecture location.
+
+---
+
+## 🧠 Embeddings and Retrieval
+
+The lecture chunks are converted into vector representations using an embedding model.
+
+When a student asks a question:
+
+1. The question is converted into an embedding.
+2. Similarity search finds the most relevant lecture chunks.
+3. The retrieved chunks are supplied as context.
+4. The LLM generates an answer using the retrieved lecture information.
+
+---
+
+## 🤖 RAG Question Answering
+
+The RAG pipeline follows:
+
+```text
+User Question
+      ↓
+Question Embedding
+      ↓
+Similarity Search
+      ↓
+Top Relevant Lecture Chunks
+      ↓
+Context Construction
+      ↓
+RAG Prompt
+      ↓
+LLM
+      ↓
+Final Answer
+```
+
+This approach helps the model generate answers grounded in the educational material rather than relying only on its general knowledge.
+
+---
+
+## 🎯 Objective
+
+The main objective is to build an intelligent learning assistant that allows students to interact with long educational lectures using natural-language questions.
+
+The system is designed to make lecture content:
+
+- Searchable
+- Accessible
+- Context-aware
+- Easier to revise
+- Faster to understand
+
+---
+
+## 🔮 Future Enhancements
+
+- Improved chunking strategies
+- Optimized retrieval accuracy
+- Better embedding models
+- Improved context selection
+- Source and timestamp citations
+- Conversational memory
+- Advanced LLM integration
+- Enhanced web interface
+- Cloud deployment
+- Performance optimization
+
+---
+
+## 📸 Demo
+
+Screenshots and demo images can be added here as the project interface and RAG workflow are demonstrated.
+
+---
+
+## 👨‍💻 Author
+
+**Aditya Singh**
+
+B.Tech Computer Science & Engineering
+
+---
+
+## ⭐ Project
+
+**RAG-Based AI Teaching Assistant**
+

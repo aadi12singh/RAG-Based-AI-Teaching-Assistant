@@ -1,0 +1,16 @@
+audio/
+video/
+whisper/
+
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+.env
+*.mp3
+*.mp4
+
+*.json
+*.db
+*.sqlite
