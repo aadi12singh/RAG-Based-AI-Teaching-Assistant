@@ -1,241 +1,615 @@
-# 🎓 RAG-Based AI Teaching Assistant
+🎓 RAG-Based AI Teaching Assistant
 
-An AI-powered teaching assistant that uses **Retrieval-Augmented Generation (RAG)** to answer questions from educational video lectures.
+An AI-powered teaching assistant that uses Retrieval-Augmented Generation (RAG) to answer questions from educational video lectures.
 
-The system processes lecture videos, converts speech into text using **Whisper**, creates timestamped chunks, and uses the lecture content as a knowledge source for intelligent question answering.
+The system processes lecture videos, extracts audio, converts speech into timestamped text using Whisper, creates metadata-rich chunks, generates embeddings using Ollama with the BGE-M3 model, performs semantic search using cosine similarity, and provides relevant lecture content with the corresponding video number, title, and timestamp.
 
----
+📌 Project Overview
 
-## 📌 Project Overview
+Students often need to search through long educational videos to find a specific topic.
 
-Students often need to search through long lecture videos to find specific information.
+Instead of manually searching through hours of lectures, this project allows students to ask questions in natural language.
 
-This project provides a natural-language interface for interacting with educational lecture content. Instead of manually searching through hours of videos, students can ask questions and receive answers based on the relevant lecture context.
+The system retrieves the most relevant lecture content and identifies:
 
-### Example
+🎥 Video Number
 
-**Student Question:**
+📝 Video Title
 
-The system retrieves relevant information from the lecture content and uses it as context for generating the answer.
+⏱️ Relevant Timestamp
 
----
+📖 Relevant Lecture Text
 
-## 🏗️ System Architecture
+The retrieved information is then provided to an LLM through a RAG prompt to generate a context-aware answer.
 
-```text
-Lecture Videos
-      ↓
-Audio Extraction
-      ↓
-Whisper Speech-to-Text
-      ↓
-Transcript + Timestamps
-      ↓
-Text Chunking + Metadata
-      ↓
+🎯 Example
+
+Student Question
+
+So if I give padding, what is padding?
+
+Retrieved Lecture Content
+
+Video Number: 18
+Title: CSS Box Model - Margin, Padding & Borders
+Timestamp: 478.2 - 479.2 seconds
+Text: that padding
+
+Another relevant chunk may also be retrieved:
+
+Video Number: 18
+Title: CSS Box Model - Margin, Padding & Borders
+Timestamp: 569.8 - 570.8 seconds
+Text: it is just padding
+
+The system can therefore guide the student directly to Video 18 and the relevant timestamps.
+
+🏗️ System Architecture
+
+                 Lecture Videos
+                       │
+                       ▼
+                Audio Extraction
+                       │
+                       ▼
+                    Whisper
+                       │
+                       ▼
+            Speech-to-Text + Timestamps
+                       │
+                       ▼
+                Text Chunking
+                       │
+                       ▼
+       ┌──────────────────────────────┐
+       │ Video Number                 │
+       │ Video Title                  │
+       │ Start Time                   │
+       │ End Time                     │
+       │ Text                         │
+       └──────────────────────────────┘
+                       │
+                       ▼
+              BGE-M3 Embeddings
+                 via Ollama
+                       │
+                       ▼
+              embeddings.json
+                       │
+                       ▼
+                 User Question
+                       │
+                       ▼
+              Question Embedding
+                       │
+                       ▼
+              Cosine Similarity
+                       │
+                       ▼
+              Top Relevant Chunks
+                       │
+                       ▼
+                  RAG Prompt
+                       │
+                       ▼
+                     LLM
+                       │
+                       ▼
+            Context-Aware Answer
+
+✨ Key Features
+
+🎥 Educational video processing
+
+🔊 Audio extraction from lecture videos
+
+🗣️ Speech-to-text using Whisper
+
+⏱️ Timestamp-based transcription
+
+🧩 Transcript chunking
+
+🏷️ Video title and number metadata
+
+🧠 Semantic embeddings using BGE-M3
+
+🦙 Local embeddings using Ollama
+
+💾 Persistent embedding storage
+
+🔎 Semantic search using cosine similarity
+
+📚 Retrieval-Augmented Generation (RAG)
+
+🤖 LLM-based question answering
+
+🎯 Relevant video identification
+
+⏱️ Timestamp-based lecture navigation
+
+📖 Context-aware responses
+
+🚫 Handling of unrelated questions
+
+🛠️ Tech Stack
+
+Programming
+
+Python
+
+Speech Processing
+
+OpenAI Whisper
+
+FFmpeg
+
+Data Processing
+
+JSON
+
+Pandas
+
+NumPy
+
 Embeddings
-      ↓
-Semantic Search
-      ↓
-Relevant Chunks
-      ↓
-RAG Prompt
-      ↓
+
+Ollama
+
+BGE-M3
+
+Retrieval
+
+scikit-learn
+
+Cosine Similarity
+
+RAG
+
+Retrieval-Augmented Generation
+
 Large Language Model
-      ↓
-Answer
-```
 
----
+Development
 
-## ✨ Key Features
+Git
 
-- 🎥 Educational video processing
-- 🔊 Audio extraction from lecture videos
-- 🗣️ Speech-to-text using OpenAI Whisper
-- ⏱️ Timestamp-based transcript generation
-- 🧩 Metadata-based text chunking
-- 🧠 Semantic embeddings
-- 🔎 Similarity-based retrieval
-- 📚 Retrieval-Augmented Generation (RAG)
-- 🤖 LLM-based question answering
-- 📍 Lecture context and timestamp information
-- 🌐 Interactive interface
-- 🚀 Deployment-ready architecture
+GitHub
 
----
+Visual Studio Code
 
-## 🛠️ Tech Stack
+📂 Project Structure
 
-- **Python**
-- **OpenAI Whisper**
-- **FFmpeg**
-- **Pandas**
-- **NumPy**
-- **Embeddings**
-- **Vector Search**
-- **RAG**
-- **Large Language Model**
-- **JSON**
-- **Git & GitHub**
-- **Streamlit**
-
----
-
-## 📂 Project Structure
-
-```text
 RAG-Based-AI-Teaching-Assistant/
 │
-├── process_video.py       # Extract audio from lecture videos
-├── stt.py                 # Speech-to-text using Whisper
-├── requirements.txt       # Python dependencies
-├── README.md              # Project documentation
-├── .gitignore             # Ignored files
+├── audio/
+│   └── Extracted lecture audio files
 │
-├── audio/                 # Local audio files
-├── video/                 # Local lecture videos
-└── whisper/               # Local model files
-```
+├── jsons/
+│   └── Timestamped lecture chunks
+│
+├── video/
+│   └── Lecture video files
+│
+├── whisper/
+│   └── Whisper-related files/model
+│
+├── process_video.py
+│   └── Extracts audio from lecture videos
+│
+├── create_chunks.py
+│   └── Creates transcript chunks
+│
+├── create_embeddings.py
+│   └── Generates and stores BGE-M3 embeddings
+│
+├── read_chunks.py
+│   └── Performs semantic search and RAG retrieval
+│
+├── embeddings.json
+│   └── Stores lecture chunks and their embeddings
+│
+├── prompt.txt
+│   └── Stores the RAG prompt/context
+│
+├── response.txt
+│   └── Stores generated responses
+│
+│
+├── requirements.txt
+│   └── Python dependencies
+│
+├── README.md
+│   └── Project documentation
+│
+└── .gitignore
 
----
-## 🎬 Video Processing
+🎬 Video Processing
 
-Place lecture videos inside:
+Lecture videos are placed inside:
 
-```text
 video/
-```
 
 Run:
 
-```bash
 python process_video.py
-```
 
-The script extracts audio from the lecture videos and stores the generated audio locally in:
+The script extracts audio from the lecture videos and stores the generated audio inside:
 
-```text
 audio/
-```
 
----
+🗣️ Speech-to-Text
 
-## 🗣️ Speech-to-Text
-
-The project uses **Whisper** to convert lecture audio into text.
+The extracted lecture audio is processed using Whisper.
 
 Run:
 
-```bash
 python stt.py
-```
 
-The transcription process generates lecture text along with timestamp information that can be used for downstream retrieval.
+Whisper converts the lecture audio into text while preserving timestamp information.
 
----
+Example:
 
-## 🧩 Chunking and Metadata
+{
+    "start": 12.76,
+    "end": 18.04,
+    "text": "A lot of new things have come..."
+}
 
-Lecture transcripts are divided into meaningful chunks.
+These timestamps allow the system to identify where a topic appears in the original lecture.
 
-Each chunk can contain metadata such as:
+🧩 Chunking
 
-```text
-Video Number
-Video Title
-Start Time
-End Time
-Text
-```
+The transcript is divided into smaller chunks using:
 
-This metadata helps preserve the relationship between retrieved information and its original lecture location.
+create_chunks.py
 
----
+Smaller chunks make semantic retrieval more effective because the system can find the specific part of a lecture related to a question.
 
-## 🧠 Embeddings and Retrieval
+A chunk contains information such as:
 
-The lecture chunks are converted into vector representations using an embedding model.
+{
+    "start": 478.2,
+    "end": 479.2,
+    "text": "that padding"
+}
 
-When a student asks a question:
+🏷️ Metadata
 
-1. The question is converted into an embedding.
-2. Similarity search finds the most relevant lecture chunks.
-3. The retrieved chunks are supplied as context.
-4. The LLM generates an answer using the retrieved lecture information.
+Video metadata is added to the lecture chunks.
 
----
+Each chunk can contain:
 
-## 🤖 RAG Question Answering
+{
+    "number": "18",
+    "title": "CSS Box Model - Margin, Padding & Borders",
+    "start": 478.2,
+    "end": 479.2,
+    "text": "that padding"
+}
 
-The RAG pipeline follows:
+This metadata maintains the connection between retrieved text and the original lecture.
 
-```text
+🧠 Embeddings
+
+The project uses BGE-M3 through Ollama to convert lecture text into numerical vector representations.
+
+The process is:
+
+Lecture Text
+     │
+     ▼
+Ollama
+     │
+     ▼
+BGE-M3
+     │
+     ▼
+Embedding Vector
+
+Embeddings are generated using:
+
+python create_embeddings.py
+
+The generated embeddings are stored locally in:
+
+embeddings.json
+
+💾 Persistent Embeddings
+
+The project stores generated embeddings in embeddings.json.
+
+This prevents the system from regenerating embeddings every time the program is restarted.
+
+First Run
+
+Lecture Chunks
+      ↓
+BGE-M3
+      ↓
+Generate Embeddings
+      ↓
+embeddings.json
+
+Future Runs
+
+embeddings.json
+      ↓
+Load Existing Embeddings
+      ↓
+User Question
+      ↓
+Generate Embedding Only for Question
+      ↓
+Semantic Search
+
+This makes the retrieval process faster and avoids unnecessary embedding computation.
+
+🔎 Semantic Search
+
+When the user asks a question, the question is converted into an embedding.
+
+The system compares the question embedding with the stored lecture embeddings using cosine similarity.
+
 User Question
       ↓
 Question Embedding
       ↓
-Similarity Search
+Cosine Similarity
       ↓
+Stored Lecture Embeddings
+      ↓
+Top Relevant Chunks
+
+The project uses:
+
+from sklearn.metrics.pairwise import cosine_similarity
+
+to calculate similarity.
+
+The most relevant chunks are then selected for the RAG pipeline.
+
+🤖 RAG Question Answering
+
+The retrieved lecture chunks are supplied to the LLM as context.
+
+The RAG prompt instructs the model to answer using the retrieved lecture information.
+
+The model is instructed to identify:
+
+Video Number
+
+Video Title
+
+Timestamp
+
+Relevant Lecture Content
+
+Explanation of the Topic
+
+If multiple chunks are relevant, multiple timestamps can be provided.
+
+If the user asks something unrelated to the course, the system can respond that it only answers questions related to the course.
+
+🔄 Complete RAG Pipeline
+
+User Question
+      │
+      ▼
+Question Embedding
+      │
+      ▼
+Cosine Similarity Search
+      │
+      ▼
 Top Relevant Lecture Chunks
-      ↓
+      │
+      ▼
 Context Construction
-      ↓
+      │
+      ▼
 RAG Prompt
-      ↓
-LLM
-      ↓
+      │
+      ▼
+Large Language Model
+      │
+      ▼
 Final Answer
-```
 
-This approach helps the model generate answers grounded in the educational material rather than relying only on its general knowledge.
+📍 Timestamp-Based Retrieval
 
----
+One of the main features of this project is identifying where a topic is taught in the lecture.
 
-## 🎯 Objective
+For example:
 
-The main objective is to build an intelligent learning assistant that allows students to interact with long educational lectures using natural-language questions.
+Video Number: 18
 
-The system is designed to make lecture content:
+Title:
+CSS Box Model - Margin, Padding & Borders
 
-- Searchable
-- Accessible
-- Context-aware
-- Easier to revise
-- Faster to understand
+Timestamp:
+478.2 - 479.2 seconds
 
----
+Text:
+that padding
 
-## 🔮 Future Enhancements
+Another relevant chunk:
 
-- Improved chunking strategies
-- Optimized retrieval accuracy
-- Better embedding models
-- Improved context selection
-- Source and timestamp citations
-- Conversational memory
-- Advanced LLM integration
-- Enhanced web interface
-- Cloud deployment
-- Performance optimization
+Video Number: 18
 
----
+Title:
+CSS Box Model - Margin, Padding & Borders
 
-## 📸 Demo
+Timestamp:
+569.8 - 570.8 seconds
 
-Screenshots and demo images can be added here as the project interface and RAG workflow are demonstrated.
+Text:
+it is just padding
 
----
+This allows the student to directly navigate to the relevant part of the lecture.
 
-## 👨‍💻 Author
+📊 Retrieval Output
 
-**Aditya Singh**
+The system retrieves the top relevant chunks based on semantic similarity.
+
+Example:
+
+Video Number: 18
+Title: CSS Box Model - Margin, Padding & Borders
+Timestamp: 478.2 - 479.2 seconds
+Text: that padding
+
+Video Number: 18
+Title: CSS Box Model - Margin, Padding & Borders
+Timestamp: 569.8 - 570.8 seconds
+Text: it is just padding
+
+This retrieved information is then used as context for the RAG response.
+
+🎯 Objective
+
+The main objective of this project is to build an intelligent learning assistant that allows students to interact with long educational lectures using natural-language questions.
+
+The system makes lecture content:
+
+🔎 Searchable
+
+📚 Accessible
+
+🧠 Context-aware
+
+⏱️ Timestamp-aware
+
+⚡ Faster to revise
+
+🎯 Easier to navigate
+
+🚀 How to Run
+
+1. Clone the Repository
+
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd RAG-Based-AI-Teaching-Assistant
+
+2. Install Dependencies
+
+pip install -r requirements.txt
+
+3. Install and Run Ollama
+
+Make sure Ollama is installed and running.
+
+Pull the BGE-M3 embedding model:
+
+ollama pull bge-m3
+
+The project uses the Ollama embedding API:
+
+http://localhost:11434/api/embed
+
+4. Process Videos
+
+Place lecture videos inside:
+
+video/
+
+Run:
+
+python process_video.py
+
+5. Generate Transcripts
+
+Run:
+
+python stt.py
+
+6. Create Chunks
+
+Run:
+
+python create_chunks.py
+
+7. Add Metadata
+
+Run:
+
+python add_metadata.py
+
+8. Generate Embeddings
+
+Run:
+
+python create_embeddings.py
+
+This creates:
+
+embeddings.json
+
+9. Run Semantic Search / RAG
+
+Run:
+
+python read_chunks.py
+
+Then enter a question:
+
+Ask a Question: What is padding in CSS?
+
+The system retrieves relevant lecture chunks and provides their video and timestamp information.
+
+🔮 Future Enhancements
+
+🔗 Direct links to video timestamps
+
+🧠 Improved semantic chunking
+
+🔎 Hybrid search
+
+📊 Retrieval reranking
+
+🗄️ FAISS / Chroma vector database
+
+💬 Conversational memory
+
+🤖 Improved LLM integration
+
+📚 Support for multiple courses
+
+🖥️ Interactive Streamlit interface
+
+☁️ Cloud deployment
+
+⚡ Performance optimization
+
+🔐 User authentication
+
+📌 Better source citations
+
+🎯 Improved retrieval accuracy
+
+📸 Demo
+
+Screenshots and demo images can be added here.
+
+Suggested screenshots:
+
+screenshots/
+│
+├── video_processing.png
+├── whisper_transcription.png
+├── embedding_generation.png
+├── semantic_search.png
+└── rag_response.png
+
+👨‍💻 Author
+
+Aditya Singh
 
 B.Tech Computer Science & Engineering
 
----
+⭐ Project
 
-## ⭐ Project
+RAG-Based AI Teaching Assistant
 
-**RAG-Based AI Teaching Assistant**
+Built using:
 
+Python • Whisper • Ollama • BGE-M3 • Pandas • NumPy • scikit-learn • RAG

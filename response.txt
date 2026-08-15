@@ -1,0 +1,14 @@
+Video Number: 18
+Title: CSS Box Model - Margin, Padding & Borders
+Timestamp: 348.4 - 349.4 seconds
+Text: So if I give padding, it is showing padding,
+
+Video Number: 18
+Title: CSS Box Model - Margin, Padding & Borders
+Timestamp: 478.2 - 479.2 seconds
+Text: that padding
+
+Video Number: 18
+Title: CSS Box Model - Margin, Padding & Borders
+Timestamp: 569.8 - 570.8 seconds
+Text: it is showing padding,
